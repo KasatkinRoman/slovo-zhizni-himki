@@ -134,8 +134,28 @@ function validate(form, status) {
   return !first;
 }
 
+const KIND_TEXT = {
+  "first-visit": ["Давайте познакомимся", "Оставьте имя и контакт, и мы с вами свяжемся. Можно прийти и без записи."],
+  "home-group": ["Хочу в домашнюю группу", "Оставьте имя и контакт, и мы подберём группу рядом с вами."],
+  "prayer": ["Молитвенная нужда", "Напишите, о чём помолиться. Мы получим сообщение и помолимся за вас."],
+  "event": ["Запись на событие", "Напишите, на какое событие вы хотите прийти."],
+  "serve": ["Хочу служить", "Расскажите, что вам интересно или что вы умеете. Мы подскажем, где нужна помощь."],
+};
+
+function setupKindTitles(form) { // the heading follows the chosen kind, so it never says "get acquainted" for a prayer request
+  const title = document.querySelector("[data-kind-title]"), intro = document.querySelector("[data-kind-intro]");
+  if (!title || !intro) return;
+  const apply = () => {
+    const text = KIND_TEXT[form.elements.kind.value];
+    if (text) { title.textContent = text[0]; intro.textContent = text[1]; }
+  };
+  form.querySelectorAll("input[name=kind]").forEach((r) => r.addEventListener("change", apply));
+  apply();
+}
+
 function setupForm() {
   const form = $("request-form"), status = $("form-status");
+  setupKindTitles(form);
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (!validate(form, status)) return;
@@ -146,7 +166,7 @@ function setupForm() {
     try {
       const r = await fetch("/api/request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const j = await r.json();
-      status.textContent = r.ok ? "Спасибо! Мы получили заявку и свяжемся с вами." : j.error || "Не получилось отправить.";
+      status.textContent = r.ok ? "Спасибо! Мы получили ваше сообщение и свяжемся с вами." : j.error || "Не получилось отправить.";
       if (r.ok) form.reset();
     } catch {
       status.textContent = "Не получилось отправить. Позвоните нам: +7 (926) 484-84-99.";
@@ -236,7 +256,6 @@ function pollLive() {
 
 if ($("top")) { // home page only
   $("next-service").textContent = nextSundayLabel();
-  setupForm();
   setupStickyCta();
   const kind = new URLSearchParams(location.search).get("kind"); // links from /groups/, /serve/ pre-select the form
   const radio = kind && document.querySelector(`input[name=kind][value="${CSS.escape(kind)}"]`);
@@ -247,6 +266,7 @@ if ($("top")) { // home page only
   pollLive();
   setInterval(pollLive, LIVE_POLL_MS);
 }
+if ($("request-form")) setupForm();
 if ($("show-map")) setupMap();
 if ($("copy-req")) setupCopy();
 getJSON("/slovo-zhizni-himki/data/site.json").then(renderSite).catch(() => {});

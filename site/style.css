@@ -18,7 +18,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body { margin: 0; font: 500 18px/1.6 var(--body); color: var(--black); background: var(--white); }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--black); outline-offset: 3px; }
-.dark :focus-visible, footer :focus-visible { outline-color: var(--yellow); }
+.dark :focus-visible, footer :focus-visible, .live :focus-visible { outline-color: var(--yellow); }
 .wrap { width: min(1160px, 100% - 48px); margin: 0 auto; }
 .narrow { max-width: 760px; margin-left: max(24px, calc((100% - 1160px) / 2)); margin-right: auto; }
 .skip { position: absolute; left: 8px; top: -80px; z-index: 100; background: var(--black); color: var(--yellow); padding: 12px 20px; border-radius: 999px; font-weight: 700; }
@@ -141,9 +141,12 @@ footer p { margin: 0; opacity: .9; }
 
 .sticky { display: none; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 30; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 
-@media (max-width: 860px) {
+@media (max-width: 1240px) {
   .nav-links, .cta-top, .cta-donate { display: none; }
   .menu { display: block; }
+}
+@media (max-width: 860px) {
+  html { scroll-padding-bottom: 88px; }
   .nav { position: relative; }
   .top { gap: 12px; }
   .form-grid, .about-grid { grid-template-columns: 1fr; }
@@ -251,3 +254,54 @@ footer p { margin: 0; opacity: .9; }
 @media (max-width: 860px) { .car-btn { display: none; } .day-row { grid-template-columns: 1fr; } }
 .foot-links { margin-top: 14px !important; }
 .foot-links a { color: var(--yellow); }
+
+/* about page: stats, values, faith, team, link list */
+.block.tint { background: #F7F5F0; }
+.h-section { font-size: clamp(26px, 3.2vw, 38px); margin: 0 0 28px; }
+.stats { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stats li { border-top: 3px solid #000; padding-top: 14px; }
+.stats b { display: block; font: 400 clamp(34px, 5vw, 56px)/1 var(--head); }
+.stats span { font-weight: 600; }
+.values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.values article { background: #fff; border-radius: 20px; padding: 24px; border-top: 6px solid var(--yellow); }
+.values article:nth-child(2) { border-color: var(--teal); }
+.values article:nth-child(3) { border-color: var(--orange); }
+.values article:nth-child(4) { border-color: #000; }
+.values h3 { font: 700 20px/1.25 var(--body); margin: 0 0 10px; }
+.values p { margin: 0 0 12px; }
+.values cite { font: 600 13px var(--body); font-style: normal; text-transform: uppercase; letter-spacing: .06em; }
+.faith { padding-left: 1.3em; } .faith li { margin-bottom: 12px; }
+.team { list-style: none; padding: 0; margin: 0; }
+.team li { padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.2); display: grid; gap: 2px; }
+.linklist { list-style: none; padding: 0; margin: 0 0 8px; }
+.linklist a { display: grid; gap: 2px; padding: 16px 0; border-bottom: 1px solid rgba(0,0,0,.2); text-decoration: none; }
+.linklist b { text-decoration: underline; text-underline-offset: 3px; }
+.values .ref { font: 600 14px var(--body); text-transform: uppercase; letter-spacing: .06em; margin: 0; }
+.cal-foot.light, .cal-foot.light a { color: #000; }
+@media (max-width: 860px) { .values { grid-template-columns: 1fr 1fr; } .stats { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .values { grid-template-columns: 1fr; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.live-title { font-family: var(--head); font-weight: 400; line-height: 1.15; }
+
+/* Restraint pass (Dec 2026 review): calmer colour use, smaller headings, no glow gradients.
+   Colour stays as a thin accent; large flat colour fields are gone except the primary buttons. */
+.block.orange, .block.teal, .block.glow-teal { background: #F7F5F0; color: var(--black); }
+.block.yellow::before, .block.orange::before, .block.teal::before, .block.glow-teal::before { display: none; }
+.tile, .poster, .slide.poster-slide { background-image: none; background-color: #fff; border: 1px solid rgba(0,0,0,.16); border-top-width: 5px; border-radius: 16px; }
+.tile { min-height: 170px; padding: 24px; }
+.tile.wide { min-height: 170px; }
+.c-yellow { border-top-color: var(--yellow) !important; }
+.c-orange { border-top-color: var(--orange) !important; }
+.c-teal { border-top-color: var(--teal) !important; }
+.c-white { border-top-color: #000 !important; }
+.tile h3 { font: 700 22px/1.25 var(--body); }
+.tile .eyebrow { padding-bottom: 14px; font-weight: 600; }
+.poster-slide .date { font-size: clamp(30px, 4vw, 48px); }
+.ph, .slide-welcome .ph { background: linear-gradient(135deg, #EFE7DA 0%, #E3D6C2 100%); }
+h2 { font-size: clamp(26px, 3.6vw, 42px); margin-bottom: 24px; }
+h2.h-small { font-size: clamp(22px, 3vw, 30px); }
+.page-title { font-size: clamp(32px, 4.6vw, 56px); }
+.slide-welcome h1 { font-size: clamp(26px, 3.3vw, 42px); }
+.quote { font-size: clamp(24px, 3.2vw, 38px); }
+.pill { background: #fff; }
+.values article { border-radius: 14px; }

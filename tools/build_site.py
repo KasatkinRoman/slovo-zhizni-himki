@@ -108,7 +108,7 @@ def calendar_row(e):
 
 def calendar_page(events):
     parts = ['<section class="block"><div class="wrap">', '<p class="eyebrow">Что и когда</p>', '<h1 class="page-title">Календарь</h1>',
-             '<p class="lede">Богослужения, молитвенные служения и события церкви «Слово жизни» в Химках. Вход свободный, если не сказано иначе.</p>']
+             '<p class="lede">Богослужения, молитвенные служения и события церкви «Слово жизни» Химки. Вход свободный, если не сказано иначе.</p>']
     month = None
     for e in events:
         d = d_of(e)
@@ -158,6 +158,27 @@ def slides_block(events):
     return "\n          ".join(out)
 
 
+FORM_TMPL = """<section id="request" class="block orange"><div class="wrap form-grid">
+<div><p class="eyebrow">Напишите нам</p><h2 id="request-title">{title}</h2><p class="intro">{intro}</p></div>
+<form id="request-form" novalidate aria-labelledby="request-title">
+<input type="hidden" name="kind" value="{kind}">
+<p class="req-note">Поля со звёздочкой обязательны.</p>
+<label class="field"><span>Как вас зовут? <i aria-hidden="true">*</i></span><input name="name" maxlength="80" required autocomplete="name"></label>
+<label class="field"><span>Телефон или Telegram <i aria-hidden="true">*</i></span><input name="contact" maxlength="80" required inputmode="text"></label>
+<label class="field">Сообщение (по желанию)<textarea name="message" maxlength="500" rows="3"></textarea></label>
+<div class="hp" aria-hidden="true" inert><label>Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="check"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных <i aria-hidden="true">*</i></span></label>
+<button class="btn" type="submit">Отправить</button>
+<p id="form-status" role="status"></p>
+</form></div></section>"""
+FORM_MARK = re.compile(r"<!--form: (?P<kind>[a-z-]+) \| (?P<title>.*?) \| (?P<intro>.*?)-->")
+
+
+def with_form(body):
+    """Replaces <!--form: kind | title | intro--> with the inline request form (kind is fixed, no chips)."""
+    return FORM_MARK.sub(lambda m: FORM_TMPL.format(**m.groupdict()), body)
+
+
 def content_pages():
     """Hand-written pages from site/content/<slug>.html: (slug, title, description, body)."""
     folder = os.path.join(SITE, "content")
@@ -170,7 +191,7 @@ def content_pages():
         desc = re.search(r"<!--description: (.*?)-->", text)
         if not title or not desc:
             raise ValueError(f"{name}: needs <!--title: ...--> and <!--description: ...-->")
-        yield name[:-5], title.group(1), desc.group(1), re.sub(r"<!--(title|description): .*?-->\n?", "", text)
+        yield name[:-5], title.group(1), desc.group(1), with_form(re.sub(r"<!--(title|description): .*?-->\n?", "", text))
 
 
 def write(path, text):
@@ -194,7 +215,7 @@ def main(today=None):
 
     shutil.rmtree(os.path.join(SITE, "events"), ignore_errors=True)  # generated only: stale event pages must disappear
     write("calendar/index.html", shell("Календарь событий — церковь «Слово жизни» Химки",
-          "Расписание богослужений и событий церкви «Слово жизни» в Химках на ближайшие месяцы.", calendar_page(events), header, footer, "/calendar/"))
+          "Расписание богослужений и событий церкви «Слово жизни» Химки на ближайшие месяцы.", calendar_page(events), header, footer, "/calendar/"))
     pages = ["/", "/calendar/"]
     for e in (x for x in events if x["slug"]):
         path = f"/events/{e['slug']}/"

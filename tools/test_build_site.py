@@ -36,6 +36,12 @@ class BuildSiteTest(unittest.TestCase):
             self.assertNotIn("<!--title", body)
             self.assertIn("<h1", body, slug)  # every page has exactly one visible heading
 
+    def test_with_form_inlines_fixed_kind_form(self):
+        html = bs.with_form("<!--form: serve | Хочу служить | Текст-->")
+        self.assertIn('name="kind" value="serve"', html)
+        self.assertIn('id="request-form"', html)
+        self.assertNotIn("<!--form", html)
+
 
 if __name__ == "__main__":
     unittest.main()

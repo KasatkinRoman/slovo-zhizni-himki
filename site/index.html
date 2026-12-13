@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Церковь «Слово жизни» в Химках: воскресное богослужение в 11:00</title>
-<meta name="description" content="Христианская церковь «Слово жизни» в Химках. Воскресное богослужение в 11:00, ул. Кирова, 10с1, 5 минут от станции Химки. Приходите впервые, мы вас ждём.">
+<title>«Слово жизни» Химки: филиал церкви, воскресное богослужение в 11:00</title>
+<meta name="description" content="Химки — филиал христианской церкви «Слово жизни». Воскресное богослужение в 11:00, ул. Кирова, 10с1, 5 минут от станции Химки. Приходите впервые, мы вас ждём.">
 <meta name="theme-color" content="#F9B300">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Слово жизни Химки">
-<meta property="og:title" content="Церковь «Слово жизни» в Химках">
+<meta property="og:title" content="«Слово жизни» Химки: филиал церкви «Слово жизни»">
 <meta property="og:description" content="Воскресное богослужение в 11:00, ул. Кирова, 10с1. Приходите впервые, мы вас ждём.">
 <link rel="icon" href="assets/logo/sign_black.png">
 <link rel="stylesheet" href="style.css">
@@ -17,9 +17,10 @@
 {
   "@context": "https://schema.org",
   "@type": "Church",
-  "name": "Церковь «Слово жизни» Химки",
+  "name": "«Слово жизни» Химки (филиал церкви «Слово жизни»)",
   "alternateName": "МРО церковь христиан веры евангельской (пятидесятников) «Слово жизни» г. Химки",
-  "description": "Христианская церковь в Химках. Воскресное богослужение в 11:00.",
+  "description": "«Слово жизни» Химки — филиал христианской церкви «Слово жизни». Воскресное богослужение в 11:00.",
+  "parentOrganization": {"@type": "Organization", "name": "Церковь «Слово жизни»", "url": "https://wolrus.ru"},
   "telephone": "+7-926-484-84-99",
   "address": { "@type": "PostalAddress", "streetAddress": "ул. Кирова, д. 10с1", "addressLocality": "Химки", "addressRegion": "Московская область", "addressCountry": "RU" },
   "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00" }],
@@ -41,6 +42,7 @@
       <a href="#schedule">События</a>
       <a href="/calendar/">Календарь</a>
       <a href="/services/">Богослужения</a>
+      <a href="/help/">Помощь</a>
       <a href="/contacts/">Контакты</a>
     </div>
     <details class="menu">
@@ -52,6 +54,7 @@
         <a href="/calendar/">Календарь</a>
         <a href="/services/">Богослужения</a>
         <a href="/groups/">Домашние группы</a>
+        <a href="/help/">Молитва и помощь</a>
         <a href="/serve/">Хочу служить</a>
         <a href="#sermons">Видео</a>
         <a href="/contacts/">Контакты</a>
@@ -68,7 +71,7 @@
     <div class="wrap">
       <div class="live-head">
         <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>В эфире</span>
-        <h2 id="live-title" class="live-title">Воскресное служение</h2>
+        <p id="live-title" class="live-title">Воскресное служение</p>
         <div id="live-tabs" class="live-tabs" role="group" aria-label="Где смотреть"></div>
       </div>
       <div id="live-player" class="live-player"></div>
@@ -83,11 +86,11 @@
             <div class="ph" aria-hidden="true" data-photo="Заглушка: фото людей на воскресном служении, широкий кадр"></div>
             <div class="slide-body">
               <p id="next-service" class="pill">Воскресенье, 11:00</p>
-              <h1>Добро пожаловать в церковь «Слово жизни» в Химках</h1>
-              <p class="lede">Ул. Кирова, 10с1, 2 этаж. От станции Химки около 5 минут пешком.</p>
+              <h1>Добро пожаловать в «Слово жизни» Химки</h1>
+              <p class="lede">Мы филиал большой церкви «Слово жизни». Ул. Кирова, 10с1, 2 этаж, от станции Химки около 5 минут пешком.</p>
               <div class="actions">
                 <a class="btn" href="#request">Приду в воскресенье</a>
-                <a class="textlink" href="#first">Что будет в воскресенье →</a>
+                <a class="textlink" href="#first">Что будет в воскресенье <span aria-hidden="true">→</span></a>
               </div>
             </div>
           </article>
@@ -98,8 +101,8 @@
           <article class="slide poster-slide c-orange"><p class="eyebrow">Событие</p><div class="date">27 декабря</div><p class="meta">воскресенье, 18:00</p><h2><a href="/events/2026-12-27-detskoe-rozhdestvo/">Детское Рождество</a></h2></article>
           <!--/SLIDES-->
         </div>
-        <button class="car-btn prev" type="button" aria-label="Назад">‹</button>
-        <button class="car-btn next" type="button" aria-label="Дальше">›</button>
+        <button class="car-btn prev" type="button" aria-label="Предыдущий слайд"><span aria-hidden="true">‹</span></button>
+        <button class="car-btn next" type="button" aria-label="Следующий слайд"><span aria-hidden="true">›</span></button>
       </div>
       <p class="hero-sub"><a class="btn ghost wide" id="prayer-btn" href="#request">Молитвенная поддержка</a></p>
     </div>
@@ -111,7 +114,7 @@
       <div id="day-strip" class="day-strip" role="group" aria-label="Выберите день"></div>
       <div id="day-list" class="day-list" aria-live="polite"></div>
       <noscript><p><a href="/calendar/">Открыть календарь событий</a></p></noscript>
-      <p class="cal-foot"><a class="textlink" href="/calendar/">Весь календарь →</a></p>
+      <p class="cal-foot"><a class="textlink" href="/calendar/">Весь календарь <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -119,11 +122,11 @@
     <div class="wrap">
       <p class="eyebrow">Впервые у нас</p>
       <h2>Что будет в воскресенье</h2>
-      <ol class="steps">
+      <ol class="steps" role="list">
         <li><span class="num" aria-hidden="true">1</span><h3>Приходите</h3>
           <p>Служение начинается в 11:00. Ул. Кирова, 10с1, подняться на 2 этаж. От станции Химки около 5 минут пешком.</p></li>
         <li><span class="num" aria-hidden="true">2</span><h3>Послушайте</h3>
-          <p>Это воскресное богослужение: музыка, проповедь, молитва. Подробности расскажем по телефону или в Telegram.</p></li>
+          <p>Это воскресное богослужение: молитва, Слово Божье и общее пение. Подробности расскажем по телефону или в Telegram.</p></li>
         <li><span class="num" aria-hidden="true">3</span><h3>Не получается лично?</h3>
           <p>Служение идёт в прямом эфире на нашем YouTube-канале. Записи проповедей ниже.</p></li>
       </ol>
@@ -134,9 +137,9 @@
   <section id="request" class="block orange">
     <div class="wrap form-grid">
       <div>
-        <p class="eyebrow">Заявка</p>
-        <h2 id="request-title">Давайте познакомимся</h2>
-        <p class="intro">Оставьте имя и контакт, и мы с вами свяжемся. Можно прийти и без заявки.</p>
+        <p class="eyebrow">Напишите нам</p>
+        <h2 id="request-title" data-kind-title>Давайте познакомимся</h2>
+        <p class="intro" data-kind-intro>Оставьте имя и контакт, и мы с вами свяжемся. Можно прийти и без записи.</p>
       </div>
       <form id="request-form" novalidate aria-labelledby="request-title">
         <fieldset class="chips">
@@ -161,12 +164,12 @@
 
   <section id="about" class="block">
     <div class="wrap about-grid">
-      <h2 class="quote">«Слово жизни» Химки: церковь для людей всех возрастов.</h2>
+      <h2 class="quote">Одна церковь, одно видение. Химки — её филиал.</h2>
       <div>
-        <p class="intro">Мы собираемся по воскресеньям, поём, слушаем проповедь, молимся. Есть музыкальное служение и духовные курсы. Мы живём в городе и участвуем в его жизни.</p>
-        <p>Пастор церкви: <b>Сергей Сильченков</b>.</p>
-        <p>Мы часть международного объединения «Слово жизни». Старший пастор церкви «Слово жизни» Москва: Маттс-Ола Исхоел.</p>
-        <div class="ph-box"><div class="ph" aria-hidden="true" data-photo="Заглушка: фото церкви или пастора Сергея с семьёй"></div></div>
+        <p class="intro">«Слово жизни» — христианская церковь с историей с 1995 года: около 6 000 человек и 27 филиалов в Москве и Подмосковье. Химки — один из них, рядом с вашим домом.</p>
+        <p>Мы собираемся по воскресеньям, чтобы вместе молиться, слушать Слово Божье и славить Бога. Пастор «Слово жизни» Химки: <b>Сергей Сильченков</b>.</p>
+        <p><a class="btn ghost small" href="/about/">О церкви и видении</a> <a class="textlink" href="https://wolrus.ru/" rel="noopener">Главная церковь: wolrus.ru <span aria-hidden="true">→</span></a></p>
+        <div class="ph-box"><div class="ph" aria-hidden="true" data-photo="Заглушка: фото людей на воскресном служении"></div></div>
       </div>
     </div>
   </section>
@@ -179,10 +182,10 @@
       <div class="tiles">
         <article class="tile wide c-yellow"><p class="eyebrow">Для всех</p><h3>Воскресное служение</h3><p>Главная встреча недели. Каждое воскресенье в 11:00.</p></article>
         <article class="tile c-teal"><p class="eyebrow">Для всех</p><h3>Молитвенный вечер</h3><p>Время молитвы всей церковью. Начало в 19:30.</p></article>
-        <article class="tile c-orange"><p class="eyebrow">Для молодёжи</p><h3>Молодёжные встречи</h3><p>Встречи и ночи хвалы.</p></article>
+        <article class="tile c-orange"><p class="eyebrow">Для молодёжи</p><h3>Молодёжные встречи</h3><p>Собрания для молодёжи.</p></article>
         <article class="tile c-yellow"><p class="eyebrow">Для женщин</p><h3>Служение «Для неё»</h3><p>Встречи для женщин церкви.</p></article>
+        <article class="tile c-orange"><p class="eyebrow">Для семей</p><h3>Семейные встречи</h3><p>Собрания для семей.</p></article>
         <article class="tile c-teal"><p class="eyebrow">Рядом с домом</p><h3>Домашние группы</h3><p>Небольшие группы. Запись: <a href="tel:+79057895899">+7 (905) 789-58-99</a>, Сергей.</p></article>
-        <article class="tile full c-orange"><p class="eyebrow">Для семей</p><h3>Семейные встречи</h3><p>Время для семей церкви и их друзей.</p></article>
       </div>
     </div>
   </section>
@@ -195,8 +198,8 @@
       </div>
       <div id="video-carousel" class="carousel" role="region" aria-roledescription="carousel" aria-label="Последние проповеди">
         <div id="sermons-list" class="car-track"></div>
-        <button class="car-btn prev" type="button" aria-label="Назад">‹</button>
-        <button class="car-btn next" type="button" aria-label="Дальше">›</button>
+        <button class="car-btn prev" type="button" aria-label="Предыдущий слайд"><span aria-hidden="true">‹</span></button>
+        <button class="car-btn next" type="button" aria-label="Следующий слайд"><span aria-hidden="true">›</span></button>
       </div>
       <p class="cal-foot">Те же записи есть <a href="https://vkvideo.ru/@wolkhimki" rel="noopener">во ВКонтакте</a>.</p>
     </div>
@@ -212,6 +215,7 @@
         <a class="btn ghost" href="tel:+79264848499">Позвонить +7 (926) 484-84-99</a>
       </div>
       <div id="map" class="map"><button class="btn ghost" type="button" id="show-map">Показать карту</button></div>
+      <p class="cal-foot light">Все филиалы церкви «Слово жизни»: <a href="https://wolrus.ru/contacts" rel="noopener">все филиалы на wolrus.ru (другой сайт)</a></p>
       <p class="socials">
         <a href="https://t.me/wolkhimki" rel="noopener">Telegram</a>
         <a href="https://vk.ru/wolkhimki" rel="noopener">ВКонтакте</a>
@@ -234,7 +238,7 @@
   <div class="wrap">
     <p>Местная религиозная организация церковь христиан веры евангельской (пятидесятники) «Слово жизни» г. Химки.<br>
     ИНН 5047169675 · ОГРН 1155000002112 · Зарегистрирована в Минюсте РФ, учётный номер 5011011621.</p>
-    <p class="foot-links"><a href="/about/">О церкви</a> · <a href="/services/">Богослужения</a> · <a href="/calendar/">Календарь</a> · <a href="/groups/">Домашние группы</a> · <a href="/serve/">Хочу служить</a> · <a href="/contacts/">Контакты</a> · <a href="/donate/">Пожертвовать</a></p>
+    <p class="foot-links"><a href="/about/">О церкви</a> · <a href="/services/">Богослужения</a> · <a href="/calendar/">Календарь</a> · <a href="/groups/">Домашние группы</a> · <a href="/help/">Молитва и помощь</a> · <a href="/serve/">Хочу служить</a> · <a href="/contacts/">Контакты</a> · <a href="/donate/">Пожертвовать</a></p>
   </div>
 </footer>
 
