@@ -80,7 +80,11 @@
   </section>
 
   <section id="top" class="hero" aria-labelledby="hero-title">
-    <img class="hero-img" src="/assets/hero-worship.jpg" width="1280" height="853" alt="Команда прославления на воскресном служении в Химках" fetchpriority="high">
+    <video id="hero-video" class="hero-img" poster="/assets/hero-live.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="Команда прославления на служении в Химках">
+      <source src="/assets/hero-live.mp4" media="(max-width: 600px)" type="video/mp4">
+      <source src="/assets/hero-live-wide.mp4" type="video/mp4">
+    </video>
+    <button id="hero-pause" class="hero-pause" type="button" hidden>Пауза</button>
     <div class="wrap hero-in">
       <p id="next-service" class="pill pill-light">Воскресенье, 11:00</p>
       <h1 id="hero-title">Приходите в воскресенье в&nbsp;11:00. Мы вам рады</h1>

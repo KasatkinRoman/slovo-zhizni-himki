@@ -15,7 +15,7 @@ NOTE = '<div class="banner" role="note">Прототип сайта: формы 
 
 
 def rewrite_html(text, prefix):
-    text = re.sub(r'((?:href|src)=")/(?!/)', lambda m: m.group(1) + prefix + "/", text)
+    text = re.sub(r'((?:href|src|poster)=")/(?!/)', lambda m: m.group(1) + prefix + "/", text)
     text = text.replace('<link rel="stylesheet"', '<meta name="robots" content="noindex">\n<link rel="stylesheet"', 1)
     return text.replace('<div id="banner" class="banner" role="status" hidden></div>', '<div id="banner" class="banner" role="status" hidden></div>\n' + NOTE, 1)
 

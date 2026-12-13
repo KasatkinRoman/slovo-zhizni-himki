@@ -295,7 +295,20 @@ function pollLive() {
   getJSON("/slovo-zhizni-himki/data/live.json").then(renderLive).catch(() => renderLive(null));
 }
 
+function setupHeroVideo() {
+  const video = $("hero-video");
+  const button = $("hero-pause");
+  const label = () => { button.textContent = video.paused ? "Включить видео" : "Пауза"; };
+  video.addEventListener("play", label);
+  video.addEventListener("pause", label);
+  button.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { video.autoplay = false; video.pause(); }
+  label();
+  button.hidden = false;
+}
+
 if ($("top")) { // home page only
+  setupHeroVideo();
   $("next-service").textContent = nextSundayLabel();
   setupStickyCta();
   const kind = new URLSearchParams(location.search).get("kind"); // links from /groups/, /serve/ pre-select the form
