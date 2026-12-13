@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Брендбук сайта — «Слово жизни» Химки</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../site/assets/logo/sign_black.png">
+<link rel="stylesheet" href="../site/style.css">
+<style>
+/* Documentation-only styles; the components below use the real site classes from ../site/style.css */
+.bb h1 { font: 400 clamp(40px, 7vw, 84px)/1.02 var(--head); margin: 0 0 16px; }
+.bb h2 { font-size: clamp(30px, 4vw, 48px); margin: 0 0 20px; }
+.bb h3 { margin: 28px 0 10px; }
+.bb section { padding: clamp(40px, 6vw, 80px) 0; border-top: 3px solid #000; }
+.bb .lead { font-size: 20px; max-width: 70ch; }
+.bb table { width: 100%; border-collapse: collapse; font-size: 16px; margin: 16px 0; }
+.bb th, .bb td { text-align: left; padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,.18); vertical-align: top; }
+.bb th { font-weight: 700; }
+.bb code { font: 500 14px/1.4 ui-monospace, Menlo, monospace; background: #F0EEE9; padding: 2px 6px; border-radius: 6px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 20px 0; }
+.sw { border-radius: 24px; padding: 20px; min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; font-weight: 700; border: 1px solid rgba(0,0,0,.15); }
+.sw small { font-weight: 500; font-size: 14px; }
+.demo { margin: 16px 0 8px; padding: 24px; border: 2px dashed rgba(0,0,0,.25); border-radius: 24px; }
+.demo.dark { background: #000; color: #fff; border-color: #444; }
+.do, .dont { padding: 14px 18px; border-radius: 16px; margin: 8px 0; font-weight: 700; }
+.do { background: #E6F6F3; } .dont { background: #FDECE6; }
+.specimen { display: grid; gap: 14px; }
+.tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: #000; color: #F9B300; font: 700 12px var(--body); margin-right: 8px; }
+.tag.no { background: #B84400; color: #fff; }
+.bb .car-track { padding-bottom: 8px; }
+</style>
+</head>
+<body class="bb">
+<header class="top">
+  <a class="brand" href="#"><img src="../site/assets/logo/main_black.png" alt="Слово жизни Химки" width="190" height="59"></a>
+  <nav class="nav" aria-label="Разделы брендбука"><div class="nav-links">
+    <a href="#principles">Принципы</a><a href="#color">Цвет</a><a href="#type">Шрифты</a><a href="#layout">Сетка</a><a href="#components">Компоненты</a><a href="#wolrus">wolrus.ru</a>
+  </div></nav>
+</header>
+
+<main id="main" class="wrap">
+<section style="border-top:0">
+  <p class="eyebrow">Брендбук сайта · версия 1 · декабрь 2026</p>
+  <h1>Как выглядит сайт «Слово жизни» Химки</h1>
+  <p class="lead">Это правила оформления сайта: цвета, шрифты, сетка и готовые компоненты. Они сделаны на основе фирменного брендбука церкви (гайд 07_10) и разбора сайта церкви «Слово жизни» в Москве (wolrus.ru). Все примеры ниже собраны из настоящих стилей сайта (<code>site/style.css</code>), а не нарисованы отдельно.</p>
+</section>
+
+<section id="principles">
+  <p class="eyebrow">Основа</p>
+  <h2>Шесть принципов</h2>
+  <ol>
+    <li><b>Светло и спокойно, как у москвичей.</b> Белый фон, много воздуха, крупные фото людей. Цветные блоки как акценты, а не как фон всей страницы.</li>
+    <li><b>Цвет отдаёт бренд.</b> Жёлтый — главный. Оранжевый и бирюзовый закрашивают целые блоки, но не смешиваются внутри одного.</li>
+    <li><b>Текст на цвете всегда чёрный.</b> Белый текст только на чёрном. Жёлтый текст только на чёрном.</li>
+    <li><b>Шрифт Halvar — для заголовков и цифр, Montserrat — для всего остального.</b> Halvar в длинных абзацах не используем.</li>
+    <li><b>Живые люди важнее графики.</b> Пока фото нет, стоит заглушка с подписью, что за снимок нужен.</li>
+    <li><b>Доступность — часть дизайна.</b> Контраст не ниже 4,5:1, видимый фокус, крупные кнопки (не менее 44 px), анимация отключается по настройке системы.</li>
+  </ol>
+</section>
+
+<section id="color">
+  <p class="eyebrow">Цвет</p>
+  <h2>Палитра</h2>
+  <div class="swatches">
+    <div class="sw" style="background:#F9B300">Жёлтый<small>#F9B300 · главный, кнопки, выделение</small></div>
+    <div class="sw" style="background:#E95E18">Оранжевый<small>#E95E18 · блоки событий, формы</small></div>
+    <div class="sw" style="background:#00A492">Бирюзовый<small>#00A492 · блоки «как нас найти», шаги</small></div>
+    <div class="sw" style="background:#000;color:#fff">Чёрный<small>#000000 · текст, кнопки, подвал</small></div>
+    <div class="sw" style="background:#fff">Белый<small>#FFFFFF · фон страницы</small></div>
+    <div class="sw" style="background:#9C9E9F">Серый<small>#9C9E9F · только линии и иконки, не текст</small></div>
+  </div>
+  <h3>Проверенные пары (контраст по WCAG, посчитан программой)</h3>
+  <table>
+    <tr><th>Пара</th><th>Контраст</th><th>Можно?</th></tr>
+    <tr><td>Чёрный на жёлтом</td><td>11,48 : 1</td><td><span class="tag">да</span></td></tr>
+    <tr><td>Чёрный на оранжевом</td><td>6,08 : 1</td><td><span class="tag">да</span></td></tr>
+    <tr><td>Чёрный на бирюзовом</td><td>6,73 : 1</td><td><span class="tag">да</span></td></tr>
+    <tr><td>Жёлтый на чёрном</td><td>11,48 : 1</td><td><span class="tag">да</span></td></tr>
+    <tr><td>Белый на чёрном</td><td>21 : 1</td><td><span class="tag">да</span></td></tr>
+    <tr><td>Тёмно-оранжевый #B84400 на белом (СБ и ВС в ленте)</td><td>5,43 : 1</td><td><span class="tag">да</span></td></tr>
+    <tr><td>Жёлтый на белом</td><td>1,83 : 1</td><td><span class="tag no">нет</span></td></tr>
+    <tr><td>Белый на бирюзовом</td><td>3,12 : 1</td><td><span class="tag no">нет</span></td></tr>
+    <tr><td>Серый #9C9E9F на белом (текст)</td><td>2,69 : 1</td><td><span class="tag no">нет</span></td></tr>
+  </table>
+  <h3>Свечение</h3>
+  <p>На каждом цветном блоке одно мягкое круглое белое свечение (радиальный градиент). Два свечения разного цвета в одном блоке не ставим.</p>
+</section>
+
+<section id="type">
+  <p class="eyebrow">Шрифты</p>
+  <h2>Типографика</h2>
+  <div class="specimen">
+    <div><span class="tag">Halvar Black</span> заголовки, даты, цифры<div style="font:400 clamp(36px,6vw,72px)/1.05 var(--head)">Добро пожаловать</div></div>
+    <div><span class="tag">Halvar Regular</span> короткие акценты и цитаты<div style="font:400 clamp(28px,4vw,48px)/1.1 var(--light)">Церковь для людей всех возрастов</div></div>
+    <div><span class="tag">Montserrat 500 / 700</span> основной текст и кнопки<p style="margin:6px 0 0;font-size:18px">Служение начинается в 11:00. Ул. Кирова, 10с1, 2 этаж. От станции Химки около 5 минут пешком.</p></div>
+  </div>
+  <h3>Размеры</h3>
+  <table>
+    <tr><th>Роль</th><th>Размер</th><th>Шрифт</th></tr>
+    <tr><td>Заголовок страницы (H1)</td><td>40–84 px, плавно по экрану</td><td>Halvar Black</td></tr>
+    <tr><td>Заголовок раздела (H2)</td><td>36–72 px</td><td>Halvar Black</td></tr>
+    <tr><td>Заголовок карточки (H3)</td><td>22–28 px</td><td>Halvar Black</td></tr>
+    <tr><td>Основной текст</td><td>18 px, интервал 1,6</td><td>Montserrat 500</td></tr>
+    <tr><td>Подпись над заголовком</td><td>14 px, капсом, 700</td><td>Montserrat</td></tr>
+    <tr><td>Мелкий текст</td><td>не меньше 14 px</td><td>Montserrat</td></tr>
+  </table>
+</section>
+
+<section id="layout">
+  <p class="eyebrow">Сетка</p>
+  <h2>Размеры и формы</h2>
+  <table>
+    <tr><th>Что</th><th>Значение</th></tr>
+    <tr><td>Ширина контента</td><td>1160 px (первый экран и шапка шире: 1240 px), поля по бокам 24 px</td></tr>
+    <tr><td>Отступ между разделами</td><td>64–130 px, растёт с шириной экрана</td></tr>
+    <tr><td>Скругления</td><td>карточки и слайды 28–32 px, панели 24 px, кнопки и метки — полностью круглые</td></tr>
+    <tr><td>Минимальная высота кнопки</td><td>52 px (маленькая — 44 px)</td></tr>
+    <tr><td>Мобильный порог</td><td>860 px: меню превращается в «Меню», карусельные стрелки скрываются, появляется нижняя кнопка «Приду в воскресенье»</td></tr>
+  </table>
+</section>
+
+<section id="components">
+  <p class="eyebrow">Компоненты</p>
+  <h2>Готовые блоки</h2>
+
+  <h3>Кнопки и метки</h3>
+  <div class="demo"><div class="actions">
+    <a class="btn" href="#components">Основная</a>
+    <a class="btn ghost" href="#components">Контурная</a>
+    <a class="btn yellow" href="#components">Жёлтая</a>
+    <a class="btn small" href="#components">Малая</a>
+    <a class="textlink" href="#components">Текстовая ссылка →</a>
+    <span class="pill" style="margin:0">Ближайшее служение: воскресенье, 11:00</span>
+  </div></div>
+  <div class="do">Одна главная кнопка на экран: «Приду в воскресенье». Остальные — контурные или ссылки.</div>
+
+  <h3>Варианты выбора и поля формы</h3>
+  <div class="demo" style="background:#E95E18;border-style:solid">
+    <form onsubmit="return false" style="max-width:520px">
+      <fieldset class="chips"><legend>Что вам нужно?</legend>
+        <label><input type="radio" name="d" checked><span>Хочу прийти впервые</span></label>
+        <label><input type="radio" name="d"><span>Домашняя группа</span></label>
+      </fieldset>
+      <label class="field"><span>Как вас зовут? <i aria-hidden="true">*</i></span><input value="Иван"></label>
+    </form>
+  </div>
+
+  <h3>Слайды карусели (приветствие и афиши)</h3>
+  <div class="demo" style="padding:0;border:0">
+    <div class="carousel"><div class="car-track">
+      <article class="slide slide-welcome" style="flex-basis:560px;height:300px"><div class="ph" aria-hidden="true" data-photo="Заглушка: фото"></div>
+        <div class="slide-body"><p class="pill">Воскресенье, 11:00</p><h3 style="margin:0">Добро пожаловать</h3></div></article>
+      <article class="slide poster-slide c-orange" style="flex-basis:420px;height:300px"><p class="eyebrow">Событие</p><div class="date" style="font-size:48px">24 декабря</div><p class="meta">четверг, 19:30</p><h3 style="margin:0">Молитвенное рождественское служение</h3></article>
+      <article class="slide poster-slide c-teal" style="flex-basis:420px;height:300px"><p class="eyebrow">Событие</p><div class="date" style="font-size:48px">19 декабря</div><p class="meta">суббота, 13:00</p><h3 style="margin:0">Семинар выходного дня</h3></article>
+    </div></div>
+  </div>
+  <div class="do">На афише максимум: дата, день и время, название. Подробности — на странице события.</div>
+
+  <h3>Лента дней и строка события</h3>
+  <div class="demo">
+    <div class="day-strip">
+      <button class="day has" aria-pressed="true"><b>13</b><span>вс</span></button>
+      <button class="day"><b>14</b><span>пн</span></button>
+      <button class="day has"><b>18</b><span>пт</span></button>
+      <button class="day weekend has"><b>19</b><span>сб</span></button>
+      <button class="day weekend"><b>20</b><span>вс</span></button>
+    </div>
+    <div class="day-row"><div class="t">11:00–13:00</div><div><h3 style="margin:0">Воскресное богослужение</h3><p>Проповедует Сергей Сильченков</p></div></div>
+  </div>
+
+  <h3>Видео</h3>
+  <div class="demo"><a class="video" href="#components" style="display:block;max-width:320px"><span class="thumb" style="background:#000"></span><b>Сергей Сильченков</b><small>13 декабря</small></a></div>
+
+  <h3>Эфир</h3>
+  <div class="demo dark"><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>В эфире</span> <b style="margin-left:12px">Воскресное служение</b></div>
+  <div class="do">Эфир — единственный чёрный блок над первым экраном. Появляется сам и исчезает после окончания.</div>
+
+  <h3>Плитки и заглушки фото</h3>
+  <div class="demo">
+    <div class="tiles" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <article class="tile c-yellow" style="min-height:160px"><p class="eyebrow">Для всех</p><h3>Воскресное служение</h3></article>
+      <article class="tile c-teal" style="min-height:160px"><p class="eyebrow">Рядом с домом</p><h3>Домашние группы</h3></article>
+      <div class="ph-box" style="margin:0;aspect-ratio:auto;min-height:160px"><div class="ph" aria-hidden="true" data-photo="Заглушка: фото"></div></div>
+    </div>
+  </div>
+  <div class="dont">Не ставим фото в круглых рамках и с обводкой. Фото — вырезка или полноформатный кадр со скруглением.</div>
+</section>
+
+<section id="wolrus">
+  <p class="eyebrow">Источник</p>
+  <h2>Разбор wolrus.ru (Москва)</h2>
+  <p class="lead">Замеры сняты 13 декабря 2026 с главной страницы wolrus.ru в браузере на одном размере окна. Это значения оформления, а не их файлы. Тексты, фото, шрифтовые файлы и афиши москвичей мы не берём.</p>
+  <table>
+    <tr><th>Что</th><th>У wolrus (замер)</th><th>У нас</th><th>Решение</th></tr>
+    <tr><td>Фон</td><td>белый, текст #1D1D1B</td><td>белый, текст чёрный</td><td>берём белый фон; чёрный чуть контрастнее</td></tr>
+    <tr><td>Основной шрифт</td><td>Lato 16 px</td><td>Montserrat 18 px</td><td>оставляем Montserrat по брендбуку церкви</td></tr>
+    <tr><td>Шапка и меню</td><td>Montserrat 14 px, 600, белая</td><td>Montserrat 15 px, 700, белая</td><td>как у них, чуть крупнее для читаемости</td></tr>
+    <tr><td>Заголовок раздела</td><td>Montserrat 28 px, 600</td><td>Halvar Black 36–72 px</td><td>оставляем своё: Halvar — часть бренда церкви</td></tr>
+    <tr><td>Halvar в интерфейсе</td><td>только в ярких акцентах (12 элементов на странице)</td><td>все крупные заголовки</td><td>сокращаем: не использовать в мелких подписях и списках</td></tr>
+    <tr><td>Кнопка «Пожертвовать»</td><td>контур 1 px жёлтый #FFBA0D, радиус 40 px, отступ 12/24, высота 40 px</td><td>контур 2 px чёрный, высота 44 px</td><td>берём идею контурной кнопки; контур делаем чёрным ради контраста</td></tr>
+    <tr><td>Акцентный жёлтый</td><td>#FFBA0D</td><td>#F9B300 (брендбук)</td><td>оставляем #F9B300</td></tr>
+    <tr><td>Вторичный серый</td><td>#9C9E9F для текста (контраст 2,69 : 1)</td><td>только для линий</td><td>не берём: серый текст нечитаем</td></tr>
+    <tr><td>Выходные в ленте дней</td><td>красный #F5222D</td><td>тёмно-оранжевый #B84400</td><td>берём идею; красный не из палитры бренда</td></tr>
+    <tr><td>Скругления</td><td>40 px кнопки, 16 px карточки</td><td>28–32 px карточки, круглые кнопки</td><td>карточки у нас мягче, это отличие</td></tr>
+    <tr><td>Структура главной</td><td>карусель афиш → молитвенная поддержка → события по дням → видео → карта → адреса</td><td>то же</td><td>повторили</td></tr>
+  </table>
+  <div class="do">Что берём у wolrus: структуру, ритм белого и спокойный тон. Что оставляем своим: фирменные цвета, Halvar, блоки с мягким свечением.</div>
+  <p><b>Ограничение:</b> замеры сделаны на одном экране и одной странице. Поведение на телефоне, при наведении и на внутренних страницах wolrus я не снимал.</p>
+</section>
+</main>
+</body>
+</html>
