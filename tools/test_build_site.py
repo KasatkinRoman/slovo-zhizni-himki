@@ -20,7 +20,7 @@ class BuildSiteTest(unittest.TestCase):
 
     def test_calendar_data_is_escaped(self):
         bad = bs.assign_slugs([ev(title='<script>alert(1)</script>', description='"><img src=x>', place="a&b")])[0]
-        page = bs.event_page(bad) + bs.calendar_row(bad) + bs.event_jsonld(bad)
+        page = bs.event_page(bad) + bs.calendar_row(bad, "c-yellow") + bs.event_jsonld(bad)
         self.assertNotIn("<script>alert", page)
         self.assertNotIn("<img", page)
         self.assertIn("&lt;script&gt;", page)
@@ -40,7 +40,66 @@ class BuildSiteTest(unittest.TestCase):
         html = bs.with_form("<!--form: serve | Хочу служить | Текст-->")
         self.assertIn('name="kind" value="serve"', html)
         self.assertIn('id="request-form"', html)
+        self.assertIn("Написать нам", html)
         self.assertNotIn("<!--form", html)
+        self.assertNotIn('name="message"', html)  # only prayer requests get a free-text field
+
+    def test_with_form_prayer_has_message_field(self):
+        self.assertIn('name="message"', bs.with_form("<!--form: prayer | Написать нам | Текст-->"))
+
+    def test_events_block_renders_linked_cards_for_next_events_only(self):
+        events = bs.assign_slugs([ev(title="Воскресное богослужение")] + [ev(title=f"Событие {i}", date=f"2026-12-2{i}") for i in range(6)])
+        html = bs.events_block(events)
+        self.assertEqual(html.count('<article class="ev '), bs.HOME_EVENTS)
+        self.assertNotIn("Воскресное богослужение", html)  # routine services have no page and no card
+        self.assertIn('href="/events/2026-12-20-sobytie-0/"', html)
+        self.assertIn("20 декабря", html)
+        self.assertIn("воскресенье, 13:00", html)
+        self.assertNotIn("c-white", html)
+        self.assertNotIn("ev-empty", html)
+
+    def test_events_block_escapes_titles(self):
+        html = bs.events_block(bs.assign_slugs([ev(title="<b>x</b>")]))
+        self.assertNotIn("<b>x", html)
+        self.assertIn("&lt;b&gt;x", html)
+
+    def test_events_block_empty_state(self):
+        for events in ([], bs.assign_slugs([ev(title="Воскресное богослужение")])):
+            html = bs.events_block(events)
+            self.assertIn('class="ev-empty"', html)
+            self.assertIn("Воскресное служение в 11:00 проходит каждую неделю", html)
+            self.assertNotIn("<article", html)
+
+    def test_shell_marks_current_section_and_focusable_main(self):
+        header = '<header class="top"><a href="/about/">О нас</a><a href="/calendar/">События</a></header>'
+        about = bs.shell("t", "d", "<h1>x</h1>", header, "", "/about/")
+        self.assertIn('<a href="/about/" aria-current="page">', about)
+        self.assertEqual(about.count("aria-current"), 1)
+        self.assertIn('<main id="main" tabindex="-1">', about)
+        event = bs.shell("t", "d", "", header, "", "/events/2026-12-19-x/")  # event pages belong to the calendar
+        self.assertIn('<a href="/calendar/" aria-current="page">', event)
+
+    def test_events_block_tags_only_the_featured_card(self):
+        html = bs.events_block(bs.assign_slugs([ev(title=f"Событие {i}", date=f"2026-12-2{i}") for i in range(3)]))
+        self.assertEqual(html.count('class="ev-tag"'), 1)
+        self.assertLess(html.index("ev-tag"), html.index("Событие 1"))
+
+    def test_calendar_all_day_label_is_a_tag_without_date_block(self):
+        label = bs.calendar_row(bs.assign_slugs([ev(title="3 Адвент", time="", end="")])[0], "c-teal")
+        self.assertIn('class="tag"', label)
+        self.assertIn("19 декабря · 3 Адвент", label)
+        self.assertNotIn("cal-date", label)
+        timed = bs.calendar_row(bs.assign_slugs([ev()])[0], "c-teal")
+        self.assertIn('class="cal-date c-teal"', timed)
+
+    def test_event_page_has_colour_date_panel(self):
+        html = bs.event_page(bs.assign_slugs([ev()])[0], "c-orange")
+        self.assertIn('class="date-panel c-orange" aria-hidden="true"', html)
+        self.assertIn("<span>19</span><span>дек</span>", html)
+        self.assertIn('class="wrap split"', html)
+
+    def test_inline_form_has_required_note(self):
+        self.assertIn("* — обязательное поле", bs.with_form("<!--form: serve | Хочу служить | Текст-->"))
 
 
 if __name__ == "__main__":

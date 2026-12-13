@@ -15,30 +15,29 @@
 <div id="banner" class="banner" role="status" hidden></div>
 <div class="banner" role="note">Прототип сайта: формы заявок и прямой эфир работают только на настоящем сервере.</div>
 <header class="top">
-  <a class="brand" href="/slovo-zhizni-himki/#top" aria-label="Слово жизни Химки — в начало страницы">
+  <a class="brand" href="/slovo-zhizni-himki/" aria-label="Слово жизни Химки — на главную">
     <img src="/slovo-zhizni-himki/assets/logo/main_black.png" alt="Слово жизни Химки" width="190" height="59">
   </a>
   <nav class="nav" aria-label="Основное меню">
     <div class="nav-links">
-      <a href="/slovo-zhizni-himki/about/">О нас</a>
-      <a href="/slovo-zhizni-himki/#schedule">События</a>
-      <a href="/slovo-zhizni-himki/calendar/">Календарь</a>
-      <a href="/slovo-zhizni-himki/services/">Богослужения</a>
+      <a href="/slovo-zhizni-himki/first-visit/">Первый раз</a>
+      <a href="/slovo-zhizni-himki/services/">Встречи</a>
+      <a href="/slovo-zhizni-himki/calendar/">События</a>
       <a href="/slovo-zhizni-himki/help/">Помощь</a>
+      <a href="/slovo-zhizni-himki/about/">О нас</a>
       <a href="/slovo-zhizni-himki/contacts/">Контакты</a>
     </div>
     <details class="menu">
       <summary>Меню</summary>
       <div class="menu-list">
-        <a href="/slovo-zhizni-himki/#first">Впервые у нас</a>
-        <a href="/slovo-zhizni-himki/about/">О нас</a>
-        <a href="/slovo-zhizni-himki/#schedule">События</a>
-        <a href="/slovo-zhizni-himki/calendar/">Календарь</a>
-        <a href="/slovo-zhizni-himki/services/">Богослужения</a>
+        <a href="/slovo-zhizni-himki/first-visit/">Первый раз</a>
+        <a href="/slovo-zhizni-himki/services/">Встречи</a>
+        <a href="/slovo-zhizni-himki/calendar/">События</a>
         <a href="/slovo-zhizni-himki/groups/">Домашние группы</a>
-        <a href="/slovo-zhizni-himki/help/">Молитва и помощь</a>
-        <a href="/slovo-zhizni-himki/serve/">Хочу служить</a>
+        <a href="/slovo-zhizni-himki/help/">Помощь</a>
+        <a href="/slovo-zhizni-himki/serve/" aria-current="page">Хочу служить</a>
         <a href="/slovo-zhizni-himki/#sermons">Видео</a>
+        <a href="/slovo-zhizni-himki/about/">О нас</a>
         <a href="/slovo-zhizni-himki/contacts/">Контакты</a>
         <a href="/slovo-zhizni-himki/donate/">Пожертвовать</a>
       </div>
@@ -47,33 +46,57 @@
   <a class="btn ghost small cta-donate" href="/slovo-zhizni-himki/donate/">Пожертвовать</a>
   <a class="btn small cta-top" href="/slovo-zhizni-himki/#request">Приду в воскресенье</a>
 </header>
-<main id="main">
-<section class="block"><div class="wrap narrow">
+<main id="main" tabindex="-1">
+<section class="block"><div class="wrap split page-head">
+<div>
 <p class="eyebrow">Вместе</p>
 <h1 class="page-title">Хочу служить</h1>
+</div>
+<div>
 <p class="lead">В нашем филиале всегда есть дело для тех, кто хочет помогать: на воскресном служении и в заботе о людях.</p>
-<p>Оставьте имя и контакт, расскажите в сообщении, что вам интересно или что вы умеете. Мы свяжемся с вами и подскажем, где сейчас нужна помощь.</p>
+<p>Оставьте имя и контакт. Мы свяжемся с вами, расспросим, что вам интересно, и подскажем, где сейчас нужна помощь.</p>
+</div>
 </div></section>
-<section id="request" class="block orange"><div class="wrap form-grid">
-<div><p class="eyebrow">Напишите нам</p><h2 id="request-title">Оставить заявку</h2><p class="intro">Расскажите, что вам интересно или что вы умеете. Мы свяжемся и подскажем, где нужна помощь.</p></div>
-<form id="request-form" novalidate aria-labelledby="request-title">
+<section id="request" class="block s-orange"><div class="wrap form-grid">
+<div><p class="eyebrow">Напишите нам</p><h2 id="request-title">Оставить заявку</h2><p class="lede">Оставьте имя и контакт. Мы свяжемся и подскажем, где нужна помощь.</p></div>
+<div class="form-card"><form id="request-form" novalidate aria-labelledby="request-title">
+<p class="req-note">* — обязательное поле</p>
 <input type="hidden" name="kind" value="serve">
-<p class="req-note">Поля со звёздочкой обязательны.</p>
 <label class="field"><span>Как вас зовут? <i aria-hidden="true">*</i></span><input name="name" maxlength="80" required autocomplete="name"></label>
 <label class="field"><span>Телефон или Telegram <i aria-hidden="true">*</i></span><input name="contact" maxlength="80" required inputmode="text"></label>
-<label class="field">Сообщение (по желанию)<textarea name="message" maxlength="500" rows="3"></textarea></label>
 <div class="hp" aria-hidden="true" inert><label>Не заполняйте это поле<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <label class="check"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных <i aria-hidden="true">*</i></span></label>
-<button class="btn" type="submit">Отправить</button>
+<button class="btn" type="submit">Написать нам</button>
 <p id="form-status" role="status"></p>
-</form></div></section>
+</form></div></div></section>
 
 </main>
 <footer>
-  <div class="wrap">
-    <p>Местная религиозная организация церковь христиан веры евангельской (пятидесятники) «Слово жизни» г. Химки.<br>
-    ИНН 5047169675 · ОГРН 1155000002112 · Зарегистрирована в Минюсте РФ, учётный номер 5011011621.</p>
-    <p class="foot-links"><a href="/slovo-zhizni-himki/about/">О церкви</a> · <a href="/slovo-zhizni-himki/services/">Богослужения</a> · <a href="/slovo-zhizni-himki/calendar/">Календарь</a> · <a href="/slovo-zhizni-himki/groups/">Домашние группы</a> · <a href="/slovo-zhizni-himki/first-visit/">Первый раз у нас</a> · <a href="/slovo-zhizni-himki/help/">Молитва и помощь</a> · <a href="/slovo-zhizni-himki/serve/">Хочу служить</a> · <a href="/slovo-zhizni-himki/contacts/">Контакты</a> · <a href="/slovo-zhizni-himki/donate/">Пожертвовать</a></p>
+  <div class="wrap foot-grid">
+    <div>
+      <img class="foot-logo" src="/slovo-zhizni-himki/assets/logo/main_white.png" alt="Слово жизни Химки" width="190" height="59">
+      <p class="foot-when">Воскресенье, 11:00 · г. Химки, ул. Кирова, 10с1, 2 этаж · Церковь: <a href="tel:+79264848499">+7 (926) 484-84-99</a></p>
+      <p class="legal">Местная религиозная организация церковь христиан веры евангельской (пятидесятники) «Слово жизни» г. Химки.<br>
+      ИНН 5047169675 · ОГРН 1155000002112 · Зарегистрирована в Минюсте РФ, учётный номер 5011011621.</p>
+    </div>
+    <nav aria-label="Разделы сайта">
+      <ul class="foot-links" role="list">
+        <li><a href="/slovo-zhizni-himki/first-visit/">Первый раз</a></li>
+        <li><a href="/slovo-zhizni-himki/services/">Встречи</a></li>
+        <li><a href="/slovo-zhizni-himki/calendar/">События</a></li>
+        <li><a href="/slovo-zhizni-himki/groups/">Домашние группы</a></li>
+        <li><a href="/slovo-zhizni-himki/help/">Молитва и помощь</a></li>
+        <li><a href="/slovo-zhizni-himki/serve/">Хочу служить</a></li>
+        <li><a href="/slovo-zhizni-himki/about/">О нас</a></li>
+        <li><a href="/slovo-zhizni-himki/contacts/">Контакты</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="foot-h">Поддержать церковь</p>
+      <p>Церковь живёт на добровольные пожертвования.</p>
+      <a class="btn yellow small" href="/slovo-zhizni-himki/donate/">Пожертвовать</a>
+      <p class="foot-social"><a href="https://t.me/wolkhimki" rel="noopener">Telegram</a> <a href="https://vk.ru/wolkhimki" rel="noopener">ВКонтакте</a> <a href="https://max.ru/id5047169675_biz" rel="noopener">MAX</a> <a href="https://www.youtube.com/@wolkhimki" rel="noopener">YouTube</a></p>
+    </div>
   </div>
 </footer>
 <script src="/slovo-zhizni-himki/app.js" defer></script>
