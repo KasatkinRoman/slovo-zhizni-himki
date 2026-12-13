@@ -418,7 +418,7 @@ a[href^="tel:"] { white-space: nowrap; }
 /* signature: huge lowercase broken word, Halvar Regular (brand book «бого / служе / ние»). Used exactly twice. */
 .display { margin: 0; font: 400 min(clamp(56px, 9vw + 20px, 160px), 21cqi)/.86 var(--light); letter-spacing: -.02em; text-transform: lowercase; color: currentColor; }
 .display span { display: block; }
-.sunday-head .display { font-size: min(clamp(48px, 6vw + 12px, 104px), 17cqi); }
+.sunday-head .display { font-size: min(96px, 13cqi); white-space: nowrap; }
 .display-line { white-space: nowrap; }
 .display-panel .display-line { font-size: 16cqi; }
 .sunday-head, .display-panel { container-type: inline-size; }
