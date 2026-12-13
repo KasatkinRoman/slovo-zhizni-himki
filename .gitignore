@@ -2,3 +2,4 @@ __pycache__/
 .env
 site/data/changes.jsonl
 bot/changes.jsonl
+photos-inbox/
