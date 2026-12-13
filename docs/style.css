@@ -305,3 +305,7 @@ h2.h-small { font-size: clamp(22px, 3vw, 30px); }
 .quote { font-size: clamp(24px, 3.2vw, 38px); }
 .pill { background: #fff; }
 .values article { border-radius: 14px; }
+
+.about-grid figure.ph-box{margin:0}
+.about-grid figure.ph-box img{display:block;width:100%;height:auto;border-radius:14px}
+.about-grid figure.ph-box figcaption{margin-top:8px;font-size:14px;color:#555}
