@@ -4,7 +4,7 @@ event cards on the home page, data/schedule.json (read by other tools) and sitem
 Reads site/data/calendar.json (written by tools/sync_calendar.py) and the header/footer of
 site/index.html. Run after every sync_calendar.py run (cron).
 Everything under site/calendar/, site/events/ and sitemap.xml is GENERATED: do not edit by hand.
-Env: SITE_URL (e.g. https://example.ru) enables canonical links and sitemap.xml.
+Env: SITE_URL (e.g. https://example.ru) enables canonical links, og:url/og:image (also on the home page, between <!--URL--> markers) and sitemap.xml.
 """
 import datetime as dt
 import html
@@ -84,9 +84,28 @@ def mark_current(header, path):
     return header.replace(f'href="{section}"', f'href="{section}" aria-current="page"')
 
 
+OG_IMAGE = "/assets/hero-live.jpg"  # 1600x900, the hero poster
+
+
+def url_tags(path):
+    """Tags that need the absolute address: empty until SITE_URL (the domain) is known."""
+    if not SITE_URL:
+        return ""
+    url = esc(SITE_URL + path)
+    return (f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:image" content="{esc(SITE_URL + OG_IMAGE)}">\n')
+
+
+def og_tags(title, description):
+    """Link preview in messengers (Telegram, VK, WhatsApp) for inner pages; the home page has its own in index.html."""
+    return ('<meta property="og:type" content="website">\n<meta property="og:locale" content="ru_RU">\n'
+            '<meta property="og:site_name" content="«Слово жизни» Химки">\n'
+            f'<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(description)}">\n')
+
+
 def shell(title, description, content, header, footer, path, extra_head=""):
     header = mark_current(header, path)
-    canon = f'<link rel="canonical" href="{esc(SITE_URL + path)}">\n' if SITE_URL else ""
+    canon = og_tags(title, description) + url_tags(path)
     return f"""<!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -258,6 +277,7 @@ def main(today=None):
 
     block = events_block(events)
     new_home = re.sub(r"<!--EVENTS-->.*?<!--/EVENTS-->", lambda m: f"<!--EVENTS-->\n        {block}\n        <!--/EVENTS-->", home, flags=re.S)
+    new_home = re.sub(r"<!--URL-->.*?<!--/URL-->", lambda m: f"<!--URL-->\n{url_tags('/')}<!--/URL-->", new_home, flags=re.S)
     write("data/schedule.json", json.dumps({"events": events}, ensure_ascii=False, indent=1))
     if new_home != home:
         write("index.html", new_home)

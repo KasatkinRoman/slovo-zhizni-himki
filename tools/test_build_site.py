@@ -98,6 +98,23 @@ class BuildSiteTest(unittest.TestCase):
         self.assertIn("<span>19</span><span>дек</span>", html)
         self.assertIn('class="wrap split"', html)
 
+    def test_shell_has_link_preview_tags_and_url_tags_only_with_site_url(self):
+        old = bs.SITE_URL
+        try:
+            bs.SITE_URL = ""
+            page = bs.shell('Тест "x"', "Описание", "", "<header></header>", "", "/about/")
+            self.assertIn('<meta property="og:title" content="Тест &quot;x&quot;">', page)
+            self.assertIn('<meta property="og:description" content="Описание">', page)
+            self.assertNotIn("canonical", page)
+            self.assertNotIn("og:image", page)
+            bs.SITE_URL = "https://example.ru"
+            page = bs.shell("t", "d", "", "<header></header>", "", "/about/")
+            self.assertIn('<link rel="canonical" href="https://example.ru/about/">', page)
+            self.assertIn('<meta property="og:url" content="https://example.ru/about/">', page)
+            self.assertIn('<meta property="og:image" content="https://example.ru/assets/hero-live.jpg">', page)
+        finally:
+            bs.SITE_URL = old
+
     def test_inline_form_has_required_note(self):
         self.assertIn("* — обязательное поле", bs.with_form("<!--form: serve | Хочу служить | Текст-->"))
 
