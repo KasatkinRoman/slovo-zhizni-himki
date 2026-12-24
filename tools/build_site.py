@@ -26,6 +26,10 @@ WEEKDAYS = ["понедельник", "вторник", "среда", "четв�
 WD_SHORT = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]
 EVENT_COLORS = ["c-yellow", "c-teal", "c-orange"]  # black text on all three; never white cards
 HOME_EVENTS = 4
+# Temporary hold while legal questions are open: no /donate/ page, no request forms. To restore: set both to True
+# (and bring back the home page / nav / footer markup with `git revert` of the commit "hide donations and feedback forms").
+SHOW_DONATE = False
+SHOW_FORMS = False
 EVENTS_EMPTY = "Ближайших встреч пока нет в календаре. Воскресное служение в 11:00 проходит каждую неделю."
 ROUTE_URL = "https://yandex.ru/maps/?text=%D0%A5%D0%B8%D0%BC%D0%BA%D0%B8%2C%20%D1%83%D0%BB.%20%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%2C%2010%D1%811"
 # fills the left column of the calendar; same facts as the home page (time, address, phone), nothing new
@@ -173,7 +177,7 @@ def event_page(e, color=EVENT_COLORS[0]):
 <h1 class="page-title">{esc(e["title"])}</h1>
 {note}<dl class="facts"><dt>Когда</dt><dd>{esc(when(e))}</dd><dt>Где</dt><dd>{esc(place)}</dd></dl>
 {paras}
-<div class="actions"><a class="btn" href="/?kind=event#request">Приду</a><a class="textlink" href="/calendar/">Смотреть события <span aria-hidden="true">→</span></a></div>
+<div class="actions"><a class="textlink" href="/calendar/">Смотреть события <span aria-hidden="true">→</span></a></div>
 </div>
 <div class="date-panel {color}" aria-hidden="true"><span>{d.day}</span><span>{MONTHS[d.month - 1][:3]}</span><small>{esc(WEEKDAYS[d.weekday()])}{", " + esc(e["time"]) if e["time"] else ""}</small></div>
 </div></section>"""
@@ -223,6 +227,8 @@ FORM_MARK = re.compile(r"<!--form: (?P<kind>[a-z-]+) \| (?P<title>.*?) \| (?P<in
 def with_form(body):
     """Replaces <!--form: kind | title | intro--> with the inline request form (kind is fixed, no chips).
     Only prayer requests get a free-text field; everyone else leaves just a name and a contact."""
+    if not SHOW_FORMS:
+        return FORM_MARK.sub("", body)
     return FORM_MARK.sub(lambda m: FORM_TMPL.format(**m.groupdict(), message=MESSAGE_FIELD if m["kind"] == "prayer" else ""), body)
 
 
@@ -230,7 +236,7 @@ def content_pages():
     """Hand-written pages from site/content/<slug>.html: (slug, title, description, body)."""
     folder = os.path.join(SITE, "content")
     for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        if not name.endswith(".html"):
+        if not name.endswith(".html") or (name == "donate.html" and not SHOW_DONATE):
             continue
         with open(os.path.join(folder, name), encoding="utf-8") as f:
             text = f.read()
@@ -261,6 +267,8 @@ def main(today=None):
     header = (header.replace('href="#top" aria-label="Слово жизни Химки — в начало страницы"', 'href="/" aria-label="Слово жизни Химки — на главную"')
               .replace('href="#', 'href="/#').replace('src="assets', 'src="/assets'))
 
+    if not SHOW_DONATE:  # a page built earlier must not stay live while donations are on hold
+        shutil.rmtree(os.path.join(SITE, "donate"), ignore_errors=True)
     shutil.rmtree(os.path.join(SITE, "events"), ignore_errors=True)  # generated only: stale event pages must disappear
     write("calendar/index.html", shell("Календарь событий — церковь «Слово жизни» Химки",
           "Расписание богослужений и событий церкви «Слово жизни» Химки на ближайшие месяцы.", calendar_page(events), header, footer, "/calendar/"))

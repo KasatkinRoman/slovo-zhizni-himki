@@ -36,7 +36,17 @@ class BuildSiteTest(unittest.TestCase):
             self.assertNotIn("<!--title", body)
             self.assertIn("<h1", body, slug)  # every page has exactly one visible heading
 
+    def test_with_form_is_empty_while_forms_are_hidden(self):
+        self.assertFalse(bs.SHOW_FORMS)
+        self.assertEqual(bs.with_form("a<!--form: serve | Хочу служить | Текст-->b"), "ab")
+
+    def test_donate_page_is_not_built_while_hidden(self):
+        self.assertFalse(bs.SHOW_DONATE)
+        self.assertNotIn("donate", [slug for slug, *_ in bs.content_pages()])
+
     def test_with_form_inlines_fixed_kind_form(self):
+        bs.SHOW_FORMS = True
+        self.addCleanup(setattr, bs, "SHOW_FORMS", False)
         html = bs.with_form("<!--form: serve | Хочу служить | Текст-->")
         self.assertIn('name="kind" value="serve"', html)
         self.assertIn('id="request-form"', html)
@@ -45,6 +55,8 @@ class BuildSiteTest(unittest.TestCase):
         self.assertNotIn('name="message"', html)  # only prayer requests get a free-text field
 
     def test_with_form_prayer_has_message_field(self):
+        bs.SHOW_FORMS = True
+        self.addCleanup(setattr, bs, "SHOW_FORMS", False)
         self.assertIn('name="message"', bs.with_form("<!--form: prayer | Написать нам | Текст-->"))
 
     def test_events_block_renders_linked_cards_for_next_events_only(self):
@@ -116,6 +128,8 @@ class BuildSiteTest(unittest.TestCase):
             bs.SITE_URL = old
 
     def test_inline_form_has_required_note(self):
+        bs.SHOW_FORMS = True
+        self.addCleanup(setattr, bs, "SHOW_FORMS", False)
         self.assertIn("* — обязательное поле", bs.with_form("<!--form: serve | Хочу служить | Текст-->"))
 
 
