@@ -302,7 +302,9 @@ function setupHeroVideo() {
   video.addEventListener("play", label);
   video.addEventListener("pause", label);
   button.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { video.autoplay = false; video.pause(); }
+  // started from here, not by autoplay: reduced-motion and data-saver visitors never download the 1-2 MB video
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  if (!still) video.play().catch(() => {}); // a refused autoplay (iOS low power) just leaves the poster and the button
   label();
   button.hidden = false;
 }
