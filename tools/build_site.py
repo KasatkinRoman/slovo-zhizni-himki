@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 TZ = ZoneInfo("Europe/Moscow")
-DEFAULT_PLACE = "Химки, ул. Кирова, 10с1, 2 этаж"
+DEFAULT_PLACE = "Химки, ул. Кирова, 10с1, 2\u00a0этаж"  # no-break space: "2" never ends a line alone
 ROUTINE = {"воскресное богослужение", "богослужение", "второе воскресное богослужение", "молитвенное служение", "молитва"}
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 MONTHS_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"]
