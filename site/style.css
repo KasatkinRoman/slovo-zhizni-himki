@@ -99,7 +99,7 @@ h2.h-small { font-size: clamp(24px, 2.6vw, 34px); margin-bottom: var(--s4); }
 
 /* seasonal strip */
 .strip { margin: 0; padding: 4px var(--gutter); background: var(--black); color: var(--white); font-size: 16px; text-align: center; }
-.strip a { display: inline-flex; align-items: center; min-height: 44px; color: var(--yellow); font-weight: 700; margin-left: 8px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.strip a { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; color: var(--yellow); font-weight: 700; margin-left: 8px; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* hero: one photo, text on a dark scrim; min-height so content can never be clipped */
 .hero { position: relative; display: grid; align-items: end; min-height: min(82svh, 720px); color: var(--white); isolation: isolate; overflow: hidden; background: #111; }
@@ -154,6 +154,7 @@ h2.h-small { font-size: clamp(24px, 2.6vw, 34px); margin-bottom: var(--s4); }
 .ev:first-child { grid-row: span 3; justify-content: flex-end; min-height: 380px; padding: var(--s6); }
 .ev:first-child .ev-date { font-size: clamp(48px, 6vw, 96px); }
 .ev:first-child h3 { font-size: clamp(24px, 2.4vw, 34px); }
+.ev:first-child:nth-last-child(2) { grid-row: auto; } /* two events: equal height, no hole under the second */
 .ev:only-child { grid-column: 1 / -1; min-height: 260px; }
 .ev-date { margin: 0; font: 400 var(--fs-date)/1 var(--head); }
 .ev-meta { margin: 0; font-weight: 700; }
@@ -365,6 +366,7 @@ a[href^="tel:"] { white-space: nowrap; }
   .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.25) 35%, rgba(0,0,0,.9) 72%); }
   .hero-in { padding-block: var(--s7) var(--s6); }
   .strip-more { display: none; }
+  .strip a { margin-left: 0; }
   .hero .actions .btn { flex: 1 1 100%; }
   .tiles { grid-template-columns: 1fr; }
   .tile { min-height: 0; }
